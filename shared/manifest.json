@@ -3,7 +3,8 @@
   "pliki": {
     "scripts/set-project-status.sh": [
       "skills/cava-issue/scripts/set-project-status.sh",
-      "skills/cava-issue-push/scripts/set-project-status.sh"
+      "skills/cava-issue-push/scripts/set-project-status.sh",
+      "skills/cava-merge/scripts/set-project-status.sh"
     ]
   }
 }

@@ -6,4 +6,4 @@ Uzgodnienia, od których startują specyfikacje: [docs/proces.md](../proces.md),
 
 | Data | Specyfikacja | Skill | Status | Relacje |
 |---|---|---|---|---|
-| — | brak | — | — | — |
+| 2026-12-18 | [Komplet procesu AI SDLC](2026-12-18-komplet-procesu-ai-sdlc.md) | `cava-spec-review`, `cava-review`, `cava-merge`, `cava-resolve-conflicts`, `cava-cleanup`, `cava-gate`, `cava-flow`; zmiany `cava-issue`, `cava-spec-writer` | Do review | Extends: kontrakty v0.1.0 |

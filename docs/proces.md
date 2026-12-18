@@ -64,18 +64,17 @@ Na później: obserwowanie kanbanu (karta w kolumnie startowej uruchamia runner)
 
 | Skill | Stan |
 |---|---|
-| `cava-initial`, `cava-spec-writer`, `cava-ui-qa` | jest (v0.1.0) |
-| `cava-issue` | jest (v0.1.0); do zmiany: bez kroków po scaleniu (przechodzą do `cava-merge` i `cava-cleanup`), karta do QA dopiero po scaleniu, tryb epica z kolejnymi sub-issues |
-| `cava-spec-push` | jest jako `cava-issue-push` (v0.1.0); do zmiany nazwy |
-| `cava-spec-review`, `cava-review`, `cava-merge`, `cava-resolve-conflicts`, `cava-cleanup`, `cava-gate` | do napisania — każdy zaczyna się od specyfikacji w `docs/specs/` |
-| `cava-next`, `cava-flow` (runner i skill), hooki | do napisania |
+| `cava-initial`, `cava-ui-qa` | jest (v0.1.0) |
+| `cava-spec-writer` | jest; od v0.2.0 status `Do review` po zakończeniu i tryb `--fix` (poprawki po przeglądzie) |
+| `cava-issue` | jest; od v0.2.0 bez kroków po scaleniu, karta do QA dopiero w `cava-merge`, poprawki po `cava-review`, tryb `--epic`, model w nagłówku dziennika |
+| `cava-spec-push` | jest jako `cava-issue-push` (v0.1.0); zmiana nazwy w v1.0.0 |
+| `cava-spec-review`, `cava-review`, `cava-merge`, `cava-resolve-conflicts`, `cava-cleanup`, `cava-gate` | są (v0.2.0), specyfikacja: [2026-12-18-komplet-procesu-ai-sdlc](specs/2026-12-18-komplet-procesu-ai-sdlc.md) |
+| `cava-next`, `cava-flow` (runner i skill), hook `cava-guard` | są (v0.2.0) w skillu `cava-flow` |
 
 ## Kolejność prac
 
-1. **v0.1.0** — przeniesienie istniejących skilli 1:1, instalacja przez `gh skill` w projektach.
-2. Specyfikacje nowych i zmienianych skilli w `docs/specs/`.
-3. `cava-merge` i `cava-cleanup` razem z odchudzeniem `cava-issue` (zastępują jego kroki po scaleniu).
-4. `cava-review`, `cava-spec-review`, `cava-resolve-conflicts`.
-5. `cava-next`, `cava-flow` i hooki (wymagają kontraktu wyniku `cava-review`).
-6. `cava-gate` (tryb setup bramki w nowym projekcie), uogólnienie ustawień projektu w `.ai/agentic.config.json` i jego schemat.
-7. **v1.0.0** — zmiana nazwy `cava-issue-push` → `cava-spec-push`, komplet procesu.
+1. **v0.1.0** — przeniesienie istniejących skilli 1:1, instalacja przez `gh skill` w projektach. ✔
+2. **v0.2.0** — specyfikacja komplet procesu; `cava-merge`, `cava-cleanup` i odchudzenie `cava-issue`; `cava-review`, `cava-spec-review`, `cava-resolve-conflicts`; `cava-next`, `cava-flow`, hook; `cava-gate` z trybem setup. ✔ (do wydania)
+3. Próba całego procesu na repo testowym (spec → issue → runner → `/cava-merge`), poprawki po próbie.
+4. Schemat JSON całego `.ai/agentic.config.json`.
+5. **v1.0.0** — zmiana nazwy `cava-issue-push` → `cava-spec-push`, komplet procesu.
