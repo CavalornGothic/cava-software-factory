@@ -2,6 +2,14 @@
 
 Format: sekcja na wersję (najnowsza na górze), podział na „Zmiany łamiące”, „Nowe”, „Zmienione”, „Poprawione”. Wersje według [docs/kontrakty.md](docs/kontrakty.md) i zasad wydania w [AGENTS.md](AGENTS.md).
 
+## v0.3.0 — niewydana
+
+### Nowe
+
+- `cava-review` na epiku: numer epika (albo `epic:<nr>`) przegląda po kolei wszystkie otwarte PR epika — sub-issues do `epic/*` i PR epika na końcu — które nie mają przeglądu dla aktualnego commita; każdy PR dostaje własny komentarz w kontrakcie, raport zbiorczy w tabeli. Drafty i PR przejrzane dla aktualnego sha są pomijane, więc ponowne wywołanie dokończy resztę.
+- `cava-review` na zwykłym issue przegląda jego otwarty PR (gałąź `*issue-<nr>-*`).
+- `cava-review`: wskazówki dla PR epika (sprawdzenie `APPROVE` sub-issues, integracja, cała specyfikacja).
+
 ## v0.2.0 — 2026-12-18
 
 Komplet procesu z tablicy AI SDLC. Specyfikacja: [docs/specs/2026-12-18-komplet-procesu-ai-sdlc.md](docs/specs/2026-12-18-komplet-procesu-ai-sdlc.md). Przed v1.0.0 zmiany kontraktu wchodzą w wersji pomocniczej.

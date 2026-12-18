@@ -14,7 +14,7 @@ Całość (skille, dokumentacja, komunikaty skryptów) jest po polsku.
 | `cava-issue-push` | Wypycha specyfikację na GitHuba: jedno issue albo epik z sub-issues na kanbanie GitHub Projects. |
 | `cava-issue` | Realizuje GitHub Issue: worktree, plan, draft PR jako dziennik, TDD (RED → GREEN), bramka, PR gotowy do przeglądu; poprawki po przeglądzie; `--epic` — kolejne sub-issues i PR epika. |
 | `cava-gate` | Bramka projektu (build, testy, pokrycie, integracja, format, check-agents): setup w nowym repo i uruchomienie ze statusem `cava-gate`. |
-| `cava-review` | Przegląd kodu otwartego PR przez inny model niż autor; wynik `APPROVE`/`CHANGES` w komentarzu PR. |
+| `cava-review` | Przegląd kodu otwartego PR przez inny model niż autor; wynik `APPROVE`/`CHANGES` w komentarzu PR. Na numerze epika — wszystkie otwarte PR epika po kolei. |
 | `cava-resolve-conflicts` | Konflikt PR z gałęzią docelową: scalenie, konflikty w zakresie issue, ponowna bramka. |
 | `cava-merge` | **Uruchamia tylko człowiek.** Squash merge po bramce i przeglądzie, specyfikacja `Wdrożona`, issue zamknięte, karta do QA, sprzątanie. |
 | `cava-cleanup` | Usuwa worktree i gałęzie scalonych PR; resztę tylko raportuje. |
