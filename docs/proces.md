@@ -74,7 +74,7 @@ Na później: obserwowanie kanbanu (karta w kolumnie startowej uruchamia runner)
 ## Kolejność prac
 
 1. **v0.1.0** — przeniesienie istniejących skilli 1:1, instalacja przez `gh skill` w projektach. ✔
-2. **v0.2.0** — specyfikacja komplet procesu; `cava-merge`, `cava-cleanup` i odchudzenie `cava-issue`; `cava-review`, `cava-spec-review`, `cava-resolve-conflicts`; `cava-next`, `cava-flow`, hook; `cava-gate` z trybem setup. ✔ (do wydania)
+2. **v0.2.0** — specyfikacja komplet procesu; `cava-merge`, `cava-cleanup` i odchudzenie `cava-issue`; `cava-review`, `cava-spec-review`, `cava-resolve-conflicts`; `cava-next`, `cava-flow`, hook; `cava-gate` z trybem setup. ✔
 3. Próba całego procesu na repo testowym (spec → issue → runner → `/cava-merge`), poprawki po próbie.
 4. Schemat JSON całego `.ai/agentic.config.json`.
 5. **v1.0.0** — zmiana nazwy `cava-issue-push` → `cava-spec-push`, komplet procesu.

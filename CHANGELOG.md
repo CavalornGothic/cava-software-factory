@@ -2,7 +2,7 @@
 
 Format: sekcja na wersję (najnowsza na górze), podział na „Zmiany łamiące”, „Nowe”, „Zmienione”, „Poprawione”. Wersje według [docs/kontrakty.md](docs/kontrakty.md) i zasad wydania w [AGENTS.md](AGENTS.md).
 
-## v0.2.0 — nieopublikowana
+## v0.2.0 — 2026-12-18
 
 Komplet procesu z tablicy AI SDLC. Specyfikacja: [docs/specs/2026-12-18-komplet-procesu-ai-sdlc.md](docs/specs/2026-12-18-komplet-procesu-ai-sdlc.md). Przed v1.0.0 zmiany kontraktu wchodzą w wersji pomocniczej.
 
