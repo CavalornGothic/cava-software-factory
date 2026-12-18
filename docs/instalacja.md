@@ -33,12 +33,24 @@ git add .claude/skills .agents/skills
 git commit -m "chore(ai): skille cava-* v0.1.0"
 ```
 
-To samo robi skrypt z tego repozytorium (sprawdza wersję `gh`, wypisuje pliki spoza nowej wersji):
+To samo robi skrypt z tego repozytorium — można go uruchomić prosto z GitHuba, bez klonowania. Skrypt sprawdza wersję `gh`, bez podanej wersji wybiera najnowszy tag `vX.Y.Z` i go przypina, a w PowerShell wypisuje pliki spoza nowej wersji.
 
 ```powershell
-pwsh <ścieżka do cava-software-factory>/install.ps1 -Version v0.1.0
-bash <ścieżka do cava-software-factory>/install.sh v0.1.0
+# najnowsza wersja, Claude Code + Codex
+irm https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.ps1 | iex
+
+# konkretna wersja lub wybrane harnessy (iex nie przyjmuje parametrów — stąd scriptblock)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.ps1))) -Version v0.1.1 -Agents claude-code
 ```
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.sh | bash                          # najnowsza wersja
+curl -fsSL https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.sh | bash -s -- v0.1.1 claude-code # wersja i harnessy
+```
+
+Działa w PowerShell 7 i Windows PowerShell 5.1. Z lokalnej kopii repo: `pwsh <ścieżka>/install.ps1 [-Version v0.1.1]`, `bash <ścieżka>/install.sh [v0.1.1]`.
+
+**Bezpieczeństwo.** Polecenie typu `irm … | iex` wykonuje to, co w tej chwili leży na `main`. Kto chce mieć pewność, co uruchamia, podaje w adresie tag zamiast `main` (`…/cava-software-factory/v0.1.1/install.ps1`) albo najpierw czyta skrypt (`irm …` bez `| iex`). Skille przed instalacją można obejrzeć: `gh skill preview CavalornGothic/cava-software-factory cava-issue`.
 
 Potem, w nowym repozytorium: `cava-initial` przygotuje `AGENTS.md`, `.ai/` i `docs/specs/`.
 
@@ -64,7 +76,7 @@ Usuń też stare kopie skilli `cava-*` wgrane ręcznie do claude.ai (Ustawienia 
 ## Aktualizacja
 
 ```powershell
-pwsh <ścieżka>/install.ps1 -Version v0.2.0     # albo te same polecenia gh skill install z nową wersją
+irm https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.ps1 | iex     # najnowsza; albo konkretna wersja jak wyżej
 git diff -- .claude/skills .agents/skills       # przejrzyj zmiany i CHANGELOG.md
 ```
 

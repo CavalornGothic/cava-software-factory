@@ -18,14 +18,19 @@ Docelowy proces i plan zmian: [docs/proces.md](docs/proces.md).
 
 ## Instalacja w projekcie
 
-W katalogu głównym repozytorium projektu:
+W katalogu głównym repozytorium projektu, bez klonowania tego repo (wymaga GitHub CLI 2.90+):
 
 ```powershell
-gh skill install CavalornGothic/cava-software-factory --all --agent claude-code --scope project --pin v0.1.0
-gh skill install CavalornGothic/cava-software-factory --all --agent codex       --scope project --pin v0.1.0
+# PowerShell — najnowsza wersja
+irm https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.ps1 | iex
 ```
 
-albo skryptem z tego repo: `pwsh <ścieżka>/install.ps1 -Version v0.1.0` (`bash <ścieżka>/install.sh v0.1.0`).
+```bash
+# bash — najnowsza wersja
+curl -fsSL https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.sh | bash
+```
+
+Skrypt instaluje skille dla Claude Code (`.claude/skills`) i Codex (`.agents/skills`, czytany też przez Copilot, Cursor i Gemini CLI), zawsze z przypiętą wersją. Bramek, testów ani `AGENTS.md` projektu nie rusza i niczego nie commituje.
 
 Szczegóły, inne środowiska, aktualizacja i migracja z ręcznych kopii: [docs/instalacja.md](docs/instalacja.md).
 

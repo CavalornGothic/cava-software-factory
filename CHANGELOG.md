@@ -2,6 +2,13 @@
 
 Format: sekcja na wersję (najnowsza na górze), podział na „Zmiany łamiące”, „Nowe”, „Zmienione”, „Poprawione”. Wersje według [docs/kontrakty.md](docs/kontrakty.md) i zasad wydania w [AGENTS.md](AGENTS.md).
 
+## v0.1.1 — 2026-12-18
+
+### Nowe
+
+- Instalacja jednym poleceniem prosto z GitHuba, bez klonowania: `irm …/install.ps1 | iex` (PowerShell 7 i 5.1) oraz `curl -fsSL …/install.sh | bash`.
+- Wersja w `install.ps1` / `install.sh` jest opcjonalna — bez niej skrypt wybiera najwyższy tag `vX.Y.Z` i przypina go.
+
 ## v0.1.0 — 2026-12-18
 
 Przeniesienie istniejących skilli do osobnego repozytorium, bez zmiany ich procedur.

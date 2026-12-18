@@ -1,7 +1,10 @@
 # install.ps1 — instaluje lub aktualizuje skille cava-* w repozytorium projektu.
-# Uruchomienie z katalogu głównego repozytorium PROJEKTU (nie tego repo):
-#   pwsh <ścieżka>/install.ps1 -Version v0.1.0
-#   pwsh <ścieżka>/install.ps1 -Version v0.1.0 -Agents claude-code      # tylko Claude Code
+# Uruchomienie z katalogu głównego repozytorium PROJEKTU (nie tego repo), bez klonowania:
+#   irm https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.ps1 | iex
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/CavalornGothic/cava-software-factory/main/install.ps1))) -Version v0.1.1
+# albo z lokalnej kopii:
+#   pwsh <ścieżka>/install.ps1 [-Version v0.1.1] [-Agents claude-code,codex]
+# Bez -Version instaluje najnowszą wersję (najwyższy tag vX.Y.Z) i przypina ją.
 # Wymaga GitHub CLI (gh) 2.90 lub nowszego z poleceniem `gh skill` (preview).
 #
 # Co robi: dla każdego harnessu wywołuje `gh skill install … --scope project --pin <wersja> --force`.
@@ -12,7 +15,7 @@
 # Nic nie commituje: przejrzyj `git diff` i zrób commit sam.
 
 param(
-    [Parameter(Mandatory = $true)][string]$Version,
+    [string]$Version = '',
     [string[]]$Agents = @('claude-code', 'codex'),
     [string]$Repo = 'CavalornGothic/cava-software-factory'
 )
@@ -27,6 +30,16 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'Brak GitHub CL
 if ($LASTEXITCODE -ne 0) { throw 'Twoja wersja gh nie ma polecenia `gh skill`. Zaktualizuj gh do 2.90 lub nowszego.' }
 & git rev-parse --show-toplevel *> $null
 if ($LASTEXITCODE -ne 0) { throw 'Uruchom skrypt w katalogu repozytorium projektu (git).' }
+
+if (-not $Version) {
+    # Najwyższy tag semver vX.Y.Z — wersja jest zawsze przypięta, także przy instalacji „najnowszej”.
+    $tagi = & gh api "repos/$Repo/tags" --paginate --jq '.[].name'
+    if ($LASTEXITCODE -ne 0) { throw "Nie udało się pobrać listy wersji z $Repo." }
+    $Version = $tagi | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } |
+        Sort-Object { [version]$_.Substring(1) } | Select-Object -Last 1
+    if (-not $Version) { throw "Repozytorium $Repo nie ma tagów wersji vX.Y.Z." }
+    Write-Host "Najnowsza wersja: $Version"
+}
 
 $katalogi = @{ 'claude-code' = '.claude/skills' }   # pozostałe harnessy w zakresie projektu: .agents/skills
 
