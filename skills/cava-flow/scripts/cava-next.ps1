@@ -4,7 +4,8 @@
   cava-next — ustala następny krok procesu cava-* ze stanu w GitHubie i repo. Bez LLM, tylko odczyt.
 
 .DESCRIPTION
-  Wejście: ścieżka specyfikacji (docs/specs/…md), numer issue (także epika) albo -Pr <numer>.
+  Wejście: ścieżka specyfikacji (docs/specs/…md), numer issue (także epika) albo PR, albo -Pr <numer>.
+  Goły numer, który na GitHubie jest PR (PR i issue dzielą numerację), jest traktowany jak -Pr.
   Wyjście (stdout): jeden obiekt JSON:
     action  RUN | MERGE_EPIC | STOP | DONE | ERROR
     skill   skill do uruchomienia (RUN)
@@ -109,12 +110,34 @@ function Select-BestPr($Lista) {
     return $null
 }
 
+# Lista z Get-PrList obejmuje tylko ostatnie PR — starszych szukamy po numerze issue w tytule i opisie
+# (cava-issue wpisuje „(#nr)” w tytule i „Closes #nr” / „Refs #nr” w opisie).
+$script:PrSzukane = @{}
+function Find-PrByIssueRef([int]$Nr) {
+    if (-not $script:PrSzukane.ContainsKey($Nr)) {
+        $script:PrSzukane[$Nr] = @(Invoke-GhJson @('pr', 'list', '--state', 'all', '--limit', '100', '--search', "$Nr in:title,body", '--json', 'number,headRefName,baseRefName,state') -AllowFail | Where-Object { $_ })
+    }
+    return $script:PrSzukane[$Nr]
+}
+
 function Find-PrForIssue([int]$Nr) {
-    return Select-BestPr (Get-PrList | Where-Object { $_.headRefName -match "(^|/)issue-$Nr-" })
+    $f = { $_.headRefName -match "(^|/)issue-$Nr-" }
+    $m = @(Get-PrList | Where-Object $f)
+    if (-not $m.Count) { $m = @(Find-PrByIssueRef $Nr | Where-Object $f) }
+    return Select-BestPr $m
 }
 
 function Find-EpicPr([int]$Nr) {
-    return Select-BestPr (Get-PrList | Where-Object { $_.headRefName -match "^epic/$Nr-" -and $_.baseRefName -eq $script:Base })
+    $f = { $_.headRefName -match "^epic/$Nr-" -and $_.baseRefName -eq $script:Base }
+    $m = @(Get-PrList | Where-Object $f)
+    if (-not $m.Count) { $m = @(Find-PrByIssueRef $Nr | Where-Object $f) }
+    return Select-BestPr $m
+}
+
+# PR i issue dzielą numerację: endpoint issues zwraca dla PR pole pull_request.
+function Test-IsPr([int]$Nr) {
+    $i = Invoke-GhJson @('api', "repos/$($script:Repo)/issues/$Nr") -AllowFail
+    return [bool]($i -and $i.pull_request)
 }
 
 function Get-PrState([int]$Nr) {
@@ -309,6 +332,8 @@ try {
     $r = Invoke-GhJson @('repo', 'view', '--json', 'nameWithOwner,defaultBranchRef')
     $script:Repo = $r.nameWithOwner
     $script:Base = $r.defaultBranchRef.name
+
+    if (-not $Pr -and $Cel -match '^#?(\d+)$' -and (Test-IsPr ([int]$Matches[1]))) { $Pr = [int]$Matches[1] }
 
     $wynik = if ($Pr) {
         $p = Get-PrState $Pr

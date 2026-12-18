@@ -18,7 +18,7 @@ Trzy elementy (szczegóły ustawień: `references/konfiguracja.md`):
 
 ## Wywołanie
 
-- `/cava-flow <cel>` — sesja interaktywna: pokaż następny krok i zaproponuj go (sekcja „Tryb interaktywny”). `<cel>`: ścieżka specyfikacji, numer issue lub epika, `pr:<nr>`.
+- `/cava-flow <cel>` — sesja interaktywna: pokaż następny krok i zaproponuj go (sekcja „Tryb interaktywny”). `<cel>`: ścieżka specyfikacji, numer issue, epika lub PR (numer PR rozpoznawany sam), `pr:<nr>`.
 - `/cava-flow --run <cel>` — uruchom runner w terminalu (sekcja „Runner”).
 - `/cava-flow --setup` — przygotuj projekt (sekcja „Setup”).
 

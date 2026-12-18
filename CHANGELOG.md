@@ -2,6 +2,13 @@
 
 Format: sekcja na wersję (najnowsza na górze), podział na „Zmiany łamiące”, „Nowe”, „Zmienione”, „Poprawione”. Wersje według [docs/kontrakty.md](docs/kontrakty.md) i zasad wydania w [AGENTS.md](AGENTS.md).
 
+## v0.3.1 — niewydana
+
+### Poprawione
+
+- `cava-next`: goły numer, który na GitHubie jest PR (np. PR sub-issue epika), był czytany jako issue i dawał „issue bez PR”. Teraz numer PR jest rozpoznawany (pole `pull_request` w `issues/<nr>`) i obsługiwany jak `-Pr`.
+- `cava-next`: PR spoza 300 ostatnich (duże repo) nie były znajdowane, więc scalone sub-issues epika wyglądały na niezaczęte. Gdy PR nie ma na liście, skrypt szuka go po numerze issue w tytule i opisie.
+
 ## v0.3.0 — 2026-12-18
 
 ### Nowe
