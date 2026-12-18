@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cava Issue"
+  short_description: "GitHub Issue: gh, specyfikacja, worktree, TDD, dziennik w PR, kanban, PR gotowy do scalenia przez człowieka"
+  default_prompt: "Zrealizuj GitHub Issue według skilla cava-issue: sprawdź gh auth, odczytaj issue z etykietami i specyfikacją wskazaną na początku, przesuń kartę do In progress, utwórz osobny worktree z plikiem .ai/worktree.json i gałąź, zapisz plan i otwórz draft PR, komentuj PR po każdym commicie, napisz padające testy (RED), zaimplementuj (GREEN), przejdź bramkę walidacji i oznacz PR jako gotowy (Ready). Nie scalaj PR — squash merge robi człowiek."

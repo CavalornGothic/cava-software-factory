@@ -1,0 +1,5 @@
+# Jednolite końce linii (LF) na każdym systemie — identyczne pliki i sumy kontrolne po instalacji.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary

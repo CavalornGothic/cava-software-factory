@@ -1,0 +1,9 @@
+{
+  "opis": "Wspólne pliki skilli. Źródło w shared/, kopie w katalogach skilli (instalator kopiuje każdy skill osobno, więc skill nie może sięgać poza swój katalog). Synchronizacja: pwsh tools/build.ps1, kontrola: pwsh tools/build.ps1 -Check.",
+  "pliki": {
+    "scripts/set-project-status.sh": [
+      "skills/cava-issue/scripts/set-project-status.sh",
+      "skills/cava-issue-push/scripts/set-project-status.sh"
+    ]
+  }
+}
