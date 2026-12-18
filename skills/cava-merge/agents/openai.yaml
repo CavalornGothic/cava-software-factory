@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cava Merge"
+  short_description: "Squash merge PR przez człowieka: bramka, przegląd innego modelu, specyfikacja Wdrożona, QA na kanbanie, sprzątanie"
+  default_prompt: "Scal PR według skilla cava-merge — tylko gdy uruchomił mnie człowiek. Sprawdź: PR Ready, zielony status cava-gate i cava-review APPROVE innego modelu dla aktualnego commita, brak konfliktów. Scal squashem z --match-head-commit, ustaw specyfikację Wdrożona, zamknij issue, przesuń kartę do QA i posprzątaj worktree i gałęzie tego PR."
+policy:
+  allow_implicit_invocation: false

@@ -1,7 +1,7 @@
 ---
 name: cava-issue
-description: "GitHub Issue: gh, specyfikacja, worktree, TDD, dziennik w PR, kanban i PR gotowy do squash merge przez człowieka."
-argument-hint: "<nr> [--plan-only] [--no-tests]"
+description: "GitHub Issue: gh, specyfikacja, worktree, TDD, dziennik w PR, bramka, poprawki po przeglądzie i PR gotowy do scalenia przez człowieka."
+argument-hint: "<nr> [--plan-only] [--no-tests] [--epic]"
 agent: agent
 ---
 

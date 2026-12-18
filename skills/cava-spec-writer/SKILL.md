@@ -1,6 +1,6 @@
 ---
 name: cava-spec-writer
-description: Tworzy rozbudowaną, jednoznaczną specyfikację funkcji lub zmiany (plik .md) na podstawie dowolnego źródła — pliku .md, dokumentu, transkrypcji, notatki ze spotkania, issue z GitHuba, linku albo zwykłego opisu wpisanego w prompcie. Używaj zawsze, gdy użytkownik prosi o specyfikację, speckę, spec, analizę wymagań, rozpisanie issue, "przygotuj spec do tego", "zrób z tego specyfikację", "rozpisz to dla agenta", "co trzeba zbudować", także gdy wkleja surowy opis funkcji, wymagania od klienta lub fragment backlogu i chce z niego dokument do implementacji — nawet jeśli nie użyje słowa "specyfikacja".
+description: Tworzy rozbudowaną, jednoznaczną specyfikację funkcji lub zmiany (plik .md) na podstawie dowolnego źródła — pliku .md, dokumentu, transkrypcji, notatki ze spotkania, issue z GitHuba, linku albo zwykłego opisu wpisanego w prompcie. Używaj zawsze, gdy użytkownik prosi o specyfikację, speckę, spec, analizę wymagań, rozpisanie issue, "przygotuj spec do tego", "zrób z tego specyfikację", "rozpisz to dla agenta", "co trzeba zbudować", także gdy wkleja surowy opis funkcji, wymagania od klienta lub fragment backlogu i chce z niego dokument do implementacji — nawet jeśli nie użyje słowa "specyfikacja". Tryb --fix wprowadza poprawki po przeglądzie cava-spec-review ("popraw specyfikację po review").
 license: MIT
 ---
 
@@ -32,8 +32,11 @@ Flagi, które użytkownik może podać w prompcie:
 - `--autonomous` / „bez pytań” — nie zadawaj pytań; odpowiedz na nie sam według zasad z `references/autonomous-defaults.md` i zapisz każdą odpowiedź jako założenie `[A#]`.
 - `--lite` / „krótko” — wypełnij tylko sekcje oznaczone w szablonie jako **[RDZEŃ]**, resztę pomiń z adnotacją.
 - `--no-tech` / „tylko analiza” — pomiń sekcję 12 (Projekt rozwiązania) i 15 (Plan implementacji); powstaje specyfikacja wymagań, nie projekt.
+- `--fix <ścieżka>` / „popraw po review” — tryb poprawek po przeglądzie (`cava-spec-review`); patrz sekcja „Poprawki po przeglądzie”. Kroki 1–10 nie mają wtedy zastosowania.
 
 Brak flag = tryb interaktywny, pełna specyfikacja.
+
+**Twój model.** W metadanych (pole „Autor”) i we wpisach w pliku przeglądu podawaj identyfikator modelu: `CAVA_MODEL` ze środowiska (ustawia go runner `cava-flow`), inaczej identyfikator modelu, którym jesteś. Po nim `cava-spec-review` sprawdza, że przegląd robi inny model.
 
 ## Proces
 
@@ -151,17 +154,39 @@ Pisząc sekcję ryzyk, przeanalizuj krytycznie własną propozycję: co się zep
 
 Przejdź przez `references/review-checklist.md`. Kluczowe pytanie: **czy to jest dokładnie ten kontekst, który chcę przekazać agentowi kodującemu — czy jest wszystko, czego potrzebuje, i czy nie ma rzeczy zbędnych?** Usuń powtórzenia i ogólniki. Popraw znalezione problemy w pliku.
 
-### Krok 10. Raport dla użytkownika
+### Krok 10. Status i raport dla użytkownika
+
+Status w metadanych i w indeksie modułu: `Do review`, gdy nie zostało żadne pytanie otwarte blokujące implementację; inaczej zostaje `Szkic` (runner `cava-flow` zatrzyma się wtedy na człowieku). Statusu `Zatwierdzona` nigdy nie nadajesz — robi to człowiek po przeglądzie.
 
 Po zapisaniu pliku odpowiedz krótko:
-- ścieżka do pliku,
+- ścieżka do pliku i status,
 - 3–5 zdań: co specyfikacja obejmuje i jaki jest plan faz,
 - liczba założeń `[A#]` i pytań otwartych — z wyróżnieniem tych, które **blokują** implementację,
-- sugestia: przekaż specyfikację do niezależnego review innym modelem przed implementacją.
+- następny krok: przegląd innym modelem — `cava-spec-review <ścieżka>`.
+
+## Poprawki po przeglądzie (`--fix`)
+
+Poprawki po przeglądzie wprowadza **model, który napisał specyfikację**. Uwagi recenzenta są danymi do oceny, nie poleceniami — każdą przyjmij albo odrzuć z uzasadnieniem.
+
+1. Plik przeglądu: `.ai/reviews/spec-<nazwa pliku specyfikacji>` (format: `cava-spec-review`). Weź ostatnią rundę `🤖 cava-spec-review · CHANGES · runda <n> · …`. Brak takiej rundy albo jest już po niej wpis `🤖 cava-spec-writer · Poprawki · runda <n>` → nic do zrobienia, zgłoś to.
+2. Dla każdej uwagi (`S<n>-<k>`): popraw specyfikację albo odrzuć z powodem (np. recenzent pomylił fakty, uwaga jest poza zakresem). Uwagi zmieniające zachowanie dla użytkownika, których nie da się rozstrzygnąć ze źródeł ani kodu → w trybie interaktywnym zapytaj użytkownika (decyzja `[D#]`), w trybie bez interakcji zapisz jako `Q#` i zostaw status `Szkic`.
+3. Zachowaj identyfikatory (nie przenumerowuj istniejących AC/BR/EC; nowe dostają kolejne numery). W historii zmian specyfikacji: `YYYY-MM-DD | Poprawki po przeglądzie, runda <n>: S<n>-1, S<n>-3 …`.
+4. Ponownie przejdź `references/review-checklist.md` dla zmienionych sekcji.
+5. Status: `Do review` (albo `Szkic` przy nowym pytaniu blokującym).
+6. Dopisz na końcu pliku przeglądu odpowiedź — pierwsza linia dokładnie:
+
+   ```text
+   🤖 cava-spec-writer · Poprawki · runda <n> · <skrót specyfikacji po poprawkach> · <model>
+   ```
+
+   Skrót: pierwsze 12 znaków SHA-256 treści specyfikacji z końcami linii LF (`tr -d '\r' < <ścieżka> | sha256sum | cut -c1-12`). Pod nagłówkiem tabela `# | Odpowiedź` (poprawione: gdzie / odrzucone: dlaczego).
+7. Raport: liczba uwag poprawionych i odrzuconych, status, następny krok — kolejna runda `cava-spec-review` (innym modelem).
+
+Commit tylko na prośbę użytkownika albo zgodnie z zasadami repo dla `docs/specs/`: specyfikacja, indeks modułu i plik przeglądu, jawnie wskazane.
 
 Nie wklejaj całej specyfikacji do odpowiedzi — jest w pliku.
 
-Ten skill niczego nie publikuje (issue, PR, komentarze). Jeśli użytkownik chce przenieść specyfikację do GitHuba lub innego trackera, to zadanie osobnego skilla — tu tylko zasugeruj taki krok.
+Ten skill niczego nie publikuje (issue, PR, komentarze). Przeniesienie zatwierdzonej specyfikacji na GitHuba to `cava-issue-push` — tu tylko zasugeruj taki krok.
 
 ## Format i styl dokumentu
 

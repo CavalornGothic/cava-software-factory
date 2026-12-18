@@ -7,7 +7,9 @@ Skrypt: `scripts/set-project-status.sh` w katalogu tego skilla. Uruchamiaj go z 
 | Moment | Kandydaci (domyślnie) | Gdy brak kolumny |
 |---|---|---|
 | Etap 1, po zajęciu issue | `"In progress" "In Progress" "W trakcie" "Doing"` | ostrzeżenie w logu, praca dalej |
-| Etap 6, po oznaczeniu PR jako gotowego (Ready, zielona bramka; scala człowiek) | `"QA" "Testy" "Do testów" "Testing"` | karta zostaje, gdzie jest; informacja w raporcie |
+| Etap 6, po oznaczeniu PR jako gotowego (Ready, zielona bramka) | `"Review" "Code review" "Do przeglądu" "In review"` | karta zostaje w In progress; informacja w raporcie |
+
+Do kolumny **QA** kartę przesuwa `cava-merge` dopiero po scaleniu PR — nie ten skill.
 
 Jeśli `AGENTS.md` lub `.ai/agentic.config.json` (`project.statuses`) podaje nazwy kolumn albo nazwę pola Status — użyj ich zamiast domyślnych. Inna nazwa pola: zmienna `CAVA_STATUS_FIELD`.
 
@@ -19,7 +21,7 @@ Przy `BLOCKED`, `NOT_READY` i `--plan-only` kanbanu nie zmieniaj (karta zostaje 
 SKILL_DIR=<katalog tego skilla>     # np. .claude/skills/cava-issue
 bash "$SKILL_DIR/scripts/set-project-status.sh" <nr> "In progress" "In Progress" "W trakcie" "Doing"
 # …
-bash "$SKILL_DIR/scripts/set-project-status.sh" <nr> "QA" "Testy" "Do testów" "Testing"
+bash "$SKILL_DIR/scripts/set-project-status.sh" <nr> "Review" "Code review" "Do przeglądu" "In review"
 ```
 
 ## Interpretacja wyniku

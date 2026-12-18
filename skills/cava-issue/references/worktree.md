@@ -14,11 +14,11 @@ Każde issue ma **własny worktree** w stałym miejscu obok głównego repozytor
         └── issue-57/
 ```
 
-Ścieżkę liczysz od głównego repozytorium (`git rev-parse --path-format=absolute --git-common-dir` → jego katalog nadrzędny), więc jest taka sama niezależnie od tego, skąd wywołano skill. Dzięki temu skill sprzątający wie, gdzie szukać: `<nadrzędny>/.cava-worktrees/*/issue-*/.ai/worktree.json`.
+Ścieżkę liczysz od głównego repozytorium (`git rev-parse --path-format=absolute --git-common-dir` → jego katalog nadrzędny), więc jest taka sama niezależnie od tego, skąd wywołano skill. Dzięki temu `cava-cleanup` wie, gdzie szukać: `<nadrzędny>/.cava-worktrees/*/issue-*/.ai/worktree.json`.
 
 Wymaga gita 2.31+ (`--path-format=absolute`); starszy git → `BLOCKED` z prośbą o aktualizację.
 
-Skill `cava-issue` usuwa worktree oraz lokalną i zdalną gałąź issue **tylko** po scaleniu PR przez człowieka do gałęzi bazowej repozytorium (sekcja „Po scaleniu przez człowieka”, krok D w `SKILL.md`), według warunków z sekcji „Kontrakt dla skilla sprzątającego”. W trybie epica, przy `BLOCKED`, `NOT_READY` i `--plan-only` niczego nie usuwa — to zostaje dla skilla sprzątającego albo człowieka.
+Skill `cava-issue` nigdy nie usuwa worktree ani gałęzi. Robi to `cava-cleanup` — z `cava-merge` po scaleniu PR albo ręcznie — według warunków z sekcji „Kontrakt dla `cava-cleanup`”.
 
 ## Plik `.ai/worktree.json`
 
@@ -53,11 +53,11 @@ Lokalny plik tej maszyny, opisujący worktree. Nie jest wersjonowany: wpis `/.ai
 
 | Pole | Wartości / opis |
 |---|---|
-| `schema` | zawsze `cava-worktree/1` — skill sprzątający rozpoznaje po nim format |
-| `mode` | `single` albo `epic` (wtedy `epic` = numer epica, `target` = gałąź `epic/…`) |
+| `schema` | zawsze `cava-worktree/1` — `cava-cleanup` rozpoznaje po nim format |
+| `mode` | `single`, `epic` (sub-issue: `epic` = numer epica, `target` = gałąź `epic/…`) albo `epic-pr` (worktree gałęzi epika przy PR epika, `--epic`) |
 | `spec` | ścieżka specyfikacji z issue albo `null` |
 | `pr` | `null` do czasu utworzenia draftu |
-| `prState` | `null`, `DRAFT`, `OPEN`, `MERGED`, `CLOSED` — stan z ostatniej aktualizacji (skill sprzątający i tak sprawdza aktualny przez `gh`) |
+| `prState` | `null`, `DRAFT`, `OPEN`, `MERGED`, `CLOSED` — stan z ostatniej aktualizacji (`cava-cleanup` i tak sprawdza aktualny przez `gh`) |
 | `status` | `in-progress`, `plan-ready`, `not-ready`, `blocked`, `done` |
 | `result` | `null` w trakcie; na końcu status wyniku skilla: `DONE`, `PLAN_READY`, `NOT_READY`, `BLOCKED` |
 
@@ -70,18 +70,17 @@ Lokalny plik tej maszyny, opisujący worktree. Nie jest wersjonowany: wpis `/.ai
 | `--plan-only` | `status: plan-ready`, `result: PLAN_READY` |
 | `NOT_READY` / `BLOCKED` w dowolnym etapie | `status`, `result` |
 | Etap 6, PR Ready | `prState: OPEN` |
-| Wywołanie po scaleniu PR przez człowieka (bazowa albo `epic/*`) | `prState: MERGED` |
 | Koniec pracy | `status: done`, `result: DONE` |
 
 Każda zmiana aktualizuje `updatedAt`. Przy wznowieniu: wczytaj plik, sprawdź, że `issue` się zgadza, i kontynuuj.
 
-## Kontrakt dla skilla sprzątającego (te same warunki stosuje `cava-issue` w etapie 6, krok 10)
+## Kontrakt dla `cava-cleanup`
 
-Skill sprzątający może bezpiecznie usunąć worktree, gdy jednocześnie:
+`cava-cleanup` może bezpiecznie usunąć worktree, gdy jednocześnie:
 
 1. `schema` = `cava-worktree/1` i `worktreePath` = faktyczna ścieżka worktree,
-2. aktualny stan PR z `gh pr view <pr> --json state` to `MERGED` albo `CLOSED` (lub issue zamknięte, a PR nie powstał),
+2. aktualny stan PR z `gh pr view <pr> --json state` to `MERGED` (PR zamknięty bez scalenia, brak PR → tylko raport, decyzja człowieka),
 3. `git -C <worktree> status --porcelain` jest puste,
 4. brak niewypchniętych commitów (`git -C <worktree> log @{u}..` puste, a gałąź ma upstream),
 
-i robi to przez `pwsh .ai/scripts/app-down.ps1` w worktree (gdy istnieje — zatrzymuje aplikację QA i usuwa kontenery z etykietą `cava.worktree=<ścieżka>`), następnie `git worktree remove <ścieżka>` + `git worktree prune` — nigdy przez samo kasowanie katalogu. Worktree bez `.ai/worktree.json` (utworzone ręcznie) wymagają decyzji człowieka.
+i robi to przez `pwsh .ai/scripts/app-down.ps1` w worktree (gdy istnieje — zatrzymuje aplikację QA i usuwa kontenery z etykietą `cava.worktree=<ścieżka>`), następnie `git worktree remove <ścieżka>` + `git worktree prune` — nigdy przez samo kasowanie katalogu. Worktree bez `.ai/worktree.json` (utworzone ręcznie) `cava-cleanup` rozpoznaje po gałęzi i jej PR — te same warunki.
