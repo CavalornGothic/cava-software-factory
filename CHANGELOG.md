@@ -2,7 +2,7 @@
 
 Format: sekcja na wersję (najnowsza na górze), podział na „Zmiany łamiące”, „Nowe”, „Zmienione”, „Poprawione”. Wersje według [docs/kontrakty.md](docs/kontrakty.md) i zasad wydania w [AGENTS.md](AGENTS.md).
 
-## v0.3.1 — niewydana
+## v0.3.1 — 2026-12-23
 
 ### Poprawione
 
